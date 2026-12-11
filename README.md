@@ -3,7 +3,7 @@
 
 - One subscription plan: **৳750/month**
 - Unlimited customer records
-- Responsive web app designed for Android, iPhone, Windows and macOS browsers/installable hosting
+- Responsive Progressive Web App (PWA), installable from supported Android, iPhone, Windows and macOS browsers
 - Firebase Authentication (Email/Password) + Cloud Firestore
 - Tenant-scoped data model; each ISP's records live under its own tenant
 - Bangla-first interface with BDT currency formatting
@@ -23,11 +23,13 @@ This working implementation is in `Digital24Online/INAB-BD-`. The similarly name
 Do not put service-account JSON, private keys, or admin credentials in browser code.
 
 ## Included workflows
-- Email/password sign-up, sign-in and sign-out
+- Email/password sign-up, sign-in, sign-out and password reset email
+- PWA install manifest, app icon and cached application shell
 - Create an ISP workspace or join one using its workspace ID and join code
 - Dashboard totals
-- Customer and package CRUD
-- Invoice generation, payment collection and outstanding balance
+- Add/edit customer records and internet packages
+- Bulk monthly invoice generation with duplicate-month protection
+- Invoice generation, payment collection, atomic invoice payment allocation and outstanding balance
 - Expense recording and monthly report
 - Staff member enrollment using workspace ID + join code
 
@@ -43,3 +45,6 @@ All application records are scoped to the selected tenant. Firestore rules enfor
 - This repository does not contain production payment-gateway credentials or a payment processor integration.
 - Monthly subscription collection for INAB BD itself is an operator workflow; the in-app ৳750 plan is the commercial pricing decision, not an automatic charge.
 - A real production deployment still requires the Firebase Web App config, Firebase Hosting domain, privacy/terms pages, monitoring, backups, and operational support setup.
+
+## Current implementation boundary
+The source code and Firestore rules are committed on the `feature/full-isp-management` branch for review. Firebase project Web App configuration is intentionally not committed; the runtime cannot authenticate or access Firestore until `firebase-config.js` is supplied for the existing `inab-bd` Firebase project. This is a PWA/web application, not yet separate native Android/iOS/Windows/macOS binaries.
