@@ -12,6 +12,9 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, create, update: if signedIn() && request.auth.uid == uid;
       allow delete: if false;
+      match /workspaces/{tid} {
+        allow read, create, update, delete: if signedIn() && request.auth.uid == uid;
+      }
     }
     match /tenants/{tid} {
       allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid;
@@ -22,8 +25,8 @@ service cloud.firestore {
       match /members/{uid} {
         allow read: if isMember(tid) && (request.auth.uid == uid || isOwner(tid));
         allow create: if signedIn() && request.auth.uid == uid &&
-          get(tenantPath(tid)).data.joinCode == request.resource.data.joinCode &&
-          request.resource.data.role == 'staff';
+          ((get(tenantPath(tid)).data.ownerId == request.auth.uid && request.resource.data.role == 'owner') ||
+           (get(tenantPath(tid)).data.joinCode == request.resource.data.joinCode && request.resource.data.role == 'staff'));
         allow update, delete: if isOwner(tid) && uid != request.auth.uid;
       }
       match /{collection}/{docId} {
